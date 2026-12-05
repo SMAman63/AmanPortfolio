@@ -57,20 +57,19 @@ export const EXPERIENCES: Experience[] = [
           "AI/ML",
           "n8n",
         ],
-        isExpanded: true,
       },
     ],
   },
   {
     id: "freelance",
     companyName: "Freelance",
-    isCurrentEmployer: true,
     positions: [
       {
         id: "freelance-backend",
         title: "Freelance Backend & DevOps Engineer",
         employmentPeriod: {
           start: "12.2025",
+          end: "03.2026",
         },
         employmentType: "Freelance",
         icon: "code",
@@ -90,6 +89,38 @@ export const EXPERIENCES: Experience[] = [
           "CI/CD",
           "AI/ML",
         ],
+      },
+    ],
+  },
+  {
+    id: "torus-it-solution",
+    companyName: "Torus IT Solution",
+    isCurrentEmployer: true,
+    positions: [
+      {
+        id: "torus-full-stack",
+        title: "Full Stack Developer",
+        employmentPeriod: {
+          start: "03.2026",
+        },
+        employmentType: "Full-time",
+        icon: "code",
+        description: `- Developing and maintaining end-to-end web applications across frontend and backend layers.
+- Building scalable APIs, dashboards, and integrations using React, TypeScript, Python, and .NET.
+- Designing relational database schemas, optimizing queries, and managing cloud & Docker deployments.`,
+        skills: [
+          "React",
+          "TypeScript",
+          "Next.js",
+          "Python",
+          ".NET",
+          "C#",
+          "Node.js",
+          "PostgreSQL",
+          "Docker",
+          "Git",
+        ],
+        isExpanded: true,
       },
     ],
   },

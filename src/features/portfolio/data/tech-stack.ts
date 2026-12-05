@@ -2,6 +2,28 @@ import type { TechStack } from "../types/tech-stack"
 
 export const TECH_STACK: TechStack[] = [
   {
+    key: "python",
+    title: "Python",
+    href: "https://www.python.org/",
+    categories: ["Language"],
+  },
+  {
+    key: "dotnet",
+    title: ".NET",
+    href: "https://dotnet.microsoft.com/",
+    categories: ["Framework"],
+    iconUrl:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dot-net/dot-net-original.svg",
+  },
+  {
+    key: "csharp",
+    title: "C#",
+    href: "https://learn.microsoft.com/en-us/dotnet/csharp/",
+    categories: ["Language"],
+    iconUrl:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg",
+  },
+  {
     key: "typescript",
     title: "TypeScript",
     href: "https://www.typescriptlang.org/",
@@ -14,22 +36,26 @@ export const TECH_STACK: TechStack[] = [
     categories: ["Language"],
   },
   {
-    key: "python",
-    title: "Python",
-    href: "https://www.python.org/",
-    categories: ["Language"],
-  },
-  {
-    key: "php",
-    title: "PHP",
-    href: "https://www.php.net/",
-    categories: ["Language"],
-  },
-  {
     key: "java",
     title: "Java",
     href: "https://www.java.com/",
     categories: ["Language"],
+  },
+  {
+    key: "django",
+    title: "Django",
+    href: "https://www.djangoproject.com/",
+    categories: ["Framework", "Backend"],
+    theme: true,
+    iconLightUrl: "https://cdn.simpleicons.org/django/092E20",
+    iconDarkUrl: "https://cdn.simpleicons.org/django/44B78B",
+  },
+  {
+    key: "fastapi",
+    title: "FastAPI",
+    href: "https://fastapi.tiangolo.com/",
+    categories: ["Framework", "Backend"],
+    iconUrl: "https://cdn.simpleicons.org/fastapi/009688",
   },
   {
     key: "nodejs",
@@ -38,10 +64,13 @@ export const TECH_STACK: TechStack[] = [
     categories: ["Runtime Environment"],
   },
   {
-    key: "bun",
-    title: "Bun",
-    href: "https://bun.sh/",
-    categories: ["Runtime Environment"],
+    key: "express",
+    title: "Express.js",
+    href: "https://expressjs.com/",
+    categories: ["Framework", "Backend"],
+    theme: true,
+    iconLightUrl: "https://cdn.simpleicons.org/express/000000",
+    iconDarkUrl: "https://cdn.simpleicons.org/express/FFFFFF",
   },
   {
     key: "react",
@@ -57,6 +86,14 @@ export const TECH_STACK: TechStack[] = [
     theme: true,
   },
   {
+    key: "react-native",
+    title: "React Native",
+    href: "https://reactnative.dev/",
+    categories: ["Framework", "Mobile"],
+    iconUrl:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+  },
+  {
     key: "tailwindcss",
     title: "Tailwind CSS",
     href: "https://tailwindcss.com/",
@@ -70,24 +107,10 @@ export const TECH_STACK: TechStack[] = [
     theme: true,
   },
   {
-    key: "radixui",
-    title: "Radix UI",
-    href: "https://www.radix-ui.com/",
-    categories: ["Library", "Component Library"],
-    theme: true,
-  },
-  {
-    key: "base-ui",
-    title: "Base UI",
-    href: "https://base-ui.com/",
-    categories: ["Library", "Component Library"],
-    theme: true,
-  },
-  {
-    key: "motion",
-    title: "Motion",
-    href: "https://motion.dev/",
-    categories: ["Library", "Animation"],
+    key: "redux",
+    title: "Redux",
+    href: "https://redux.js.org/",
+    categories: ["State Management"],
   },
   {
     key: "tanstack",
@@ -97,70 +120,29 @@ export const TECH_STACK: TechStack[] = [
     theme: true,
   },
   {
-    key: "mobx-state-tree",
-    title: "MobX-State-Tree",
-    href: "https://mobx-state-tree.js.org/",
-    categories: ["State Management"],
+    key: "motion",
+    title: "Motion",
+    href: "https://motion.dev/",
+    categories: ["Library", "Animation"],
   },
   {
-    key: "redux",
-    title: "Redux",
-    href: "https://redux.js.org/",
-    categories: ["State Management"],
-  },
-  {
-    key: "antd",
-    title: "Ant Design",
-    href: "https://ant.design/",
-    categories: ["Library", "UI Library"],
-  },
-  {
-    key: "react-router",
-    title: "React Router",
-    href: "https://reactrouter.com/",
-    categories: ["Library", "Navigation"],
-    theme: true,
-  },
-  {
-    key: "react-navigation",
-    title: "React Navigation",
-    href: "https://reactnavigation.org/",
-    categories: ["Library", "Navigation"],
-  },
-  {
-    key: "loopback",
-    title: "LoopBack",
-    href: "https://loopback.io/",
-    categories: ["Framework"],
-  },
-  {
-    key: "laravel",
-    title: "Laravel",
-    href: "https://laravel.com/",
-    categories: ["Framework"],
-  },
-  {
-    key: "git",
-    title: "Git",
-    href: "https://git-scm.com/",
-    categories: ["Version Control"],
-  },
-  {
-    key: "docker",
-    title: "Docker",
-    href: "https://www.docker.com/",
-    categories: ["Containerization"],
-  },
-  {
-    key: "mysql",
-    title: "MySQL",
-    href: "https://www.mysql.com/",
+    key: "postgresql",
+    title: "PostgreSQL",
+    href: "https://www.postgresql.org/",
     categories: ["Database"],
+    iconUrl:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
   },
   {
     key: "mongodb",
     title: "MongoDB",
     href: "https://www.mongodb.com/",
+    categories: ["Database"],
+  },
+  {
+    key: "mysql",
+    title: "MySQL",
+    href: "https://www.mysql.com/",
     categories: ["Database"],
   },
   {
@@ -170,15 +152,53 @@ export const TECH_STACK: TechStack[] = [
     categories: ["Database"],
   },
   {
+    key: "docker",
+    title: "Docker",
+    href: "https://www.docker.com/",
+    categories: ["Containerization", "DevOps"],
+  },
+  {
+    key: "aws",
+    title: "AWS",
+    href: "https://aws.amazon.com/",
+    categories: ["Cloud", "DevOps"],
+    theme: true,
+    iconLightUrl: "https://cdn.simpleicons.org/amazonwebservices/232F3E",
+    iconDarkUrl: "https://cdn.simpleicons.org/amazonwebservices/FF9900",
+  },
+  {
+    key: "nginx",
+    title: "NGINX",
+    href: "https://nginx.org/",
+    categories: ["Web Server", "DevOps"],
+    iconUrl:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nginx/nginx-original.svg",
+  },
+  {
+    key: "linux",
+    title: "Linux",
+    href: "https://www.linux.org/",
+    categories: ["OS", "DevOps"],
+    iconUrl:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg",
+  },
+  {
+    key: "git",
+    title: "Git",
+    href: "https://git-scm.com/",
+    categories: ["Version Control"],
+  },
+  {
+    key: "n8n",
+    title: "n8n",
+    href: "https://n8n.io/",
+    categories: ["Automation", "AI"],
+    iconUrl: "https://cdn.simpleicons.org/n8n/EA4B71",
+  },
+  {
     key: "figma",
     title: "Figma",
     href: "https://www.figma.com/",
-    categories: ["Tools", "Design"],
-  },
-  {
-    key: "ps",
-    title: "Adobe Photoshop",
-    href: "https://www.adobe.com/vn_en/products/photoshop.html",
     categories: ["Tools", "Design"],
   },
   {

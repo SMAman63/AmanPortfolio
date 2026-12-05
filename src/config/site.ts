@@ -3,7 +3,7 @@ import type { NavItem } from "@/types/nav"
 
 export const SITE_INFO = {
   name: USER.displayName,
-  url: process.env.APP_URL || "https://chanhdai.com",
+  url: process.env.APP_URL || "https://aman-portfolio-ashen-three.vercel.app",
   ogImage: USER.ogImage,
   description: USER.bio,
   keywords: USER.keywords,
@@ -30,11 +30,11 @@ export const MAIN_NAV: NavItem[] = [
 ]
 
 export const GITHUB_USERNAME = "SMAman63"
-export const SOURCE_CODE_GITHUB_REPO = "ncdai/chanhdai.com"
-export const SOURCE_CODE_GITHUB_URL = "https://github.com/SMAman63/chanhdai.com"
+export const SOURCE_CODE_GITHUB_REPO = "SMAman63"
+export const SOURCE_CODE_GITHUB_URL = "https://github.com/SMAman63"
 
-export const SPONSORSHIP_URL = "https://github.com/sponsors/ncdai"
+export const SPONSORSHIP_URL = "https://github.com/sponsors/SMAman63"
 
 export const UTM_PARAMS = {
-  utm_source: "chanhdai.com",
+  utm_source: "aman-portfolio-ashen-three.vercel.app",
 }

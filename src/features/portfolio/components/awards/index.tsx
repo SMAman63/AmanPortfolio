@@ -11,6 +11,10 @@ const SORTED_AWARDS = [...AWARDS].sort((a, b) => {
 })
 
 export function Awards() {
+  if (AWARDS.length === 0) {
+    return null
+  }
+
   return (
     <Panel id="awards">
       <PanelHeader>

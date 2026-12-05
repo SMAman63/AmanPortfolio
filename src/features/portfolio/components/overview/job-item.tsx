@@ -22,14 +22,18 @@ export function JobItem({ title, company, website }: JobItemProps) {
       <IntroItemIcon>{getJobIcon(title)}</IntroItemIcon>
 
       <IntroItemContent>
-        {title} @
-        <IntroItemLink
-          className="ml-0.5 font-medium"
-          href={addQueryParams(website, UTM_PARAMS)}
-          aria-label={`${company} website`}
-        >
-          {company}
-        </IntroItemLink>
+        {title} @{" "}
+        {website ? (
+          <IntroItemLink
+            className="ml-0.5 font-medium"
+            href={addQueryParams(website, UTM_PARAMS)}
+            aria-label={`${company} website`}
+          >
+            {company}
+          </IntroItemLink>
+        ) : (
+          <span className="ml-0.5 font-medium">{company}</span>
+        )}
       </IntroItemContent>
     </IntroItem>
   )

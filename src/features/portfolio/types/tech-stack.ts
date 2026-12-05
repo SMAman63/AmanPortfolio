@@ -18,4 +18,10 @@ export type TechStack = {
   categories: string[]
   /** If true, use theme-specific icons for dark/light mode. */
   theme?: boolean
+  /** Optional explicit icon URL (overrides default icon CDN path). */
+  iconUrl?: string
+  /** Optional light-mode icon URL when `theme === true`. */
+  iconLightUrl?: string
+  /** Optional dark-mode icon URL when `theme === true`. */
+  iconDarkUrl?: string
 }

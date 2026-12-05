@@ -10,56 +10,48 @@ export const USER = {
   bio: "Creating with code. Small details matter.",
   flipSentences: [
     "Creating with code. Small details matter.",
-    "Backend Engineer",
-    "Open Source Contributor",
+    "Full Stack Developer",
+    "Backend & DevOps Engineer",
   ],
   address: "Ahmedabad, Gujarat, India",
   phoneNumber: "KzkxIDk1ODI1OTM5MjM=", // E.164 format, base64 encoded (https://t.io.vn/base64-string-converter)
   email: "YW1hbjE1MzYyMTc3QGdtYWlsLmNvbQ==", // base64 encoded
-  website: "https://aman.indighub.com",
-  jobTitle: "Backend Engineer",
+  website: "https://aman-portfolio-ashen-three.vercel.app",
+  jobTitle: "Full Stack Developer",
   jobs: [
     {
-      title: "Junior Backend Developer",
-      company: "Webify.ai",
-      website: "https://webify.ai",
-    },
-    {
-      title: "Freelance Backend Engineer",
-      company: "Self-Employed",
-      website: "https://aman.indighub.com",
+      title: "Full Stack Developer",
+      company: "Torus IT Solution",
+      website: "",
     },
   ],
   about: `
-- **Backend & DevOps Engineer** with 1+ year of hands-on experience building and maintaining production-ready systems.
-- Started as a **Backend Intern** at **Webift.ai**, later promoted to **Junior Backend Developer** based on performance.
-- Experienced in **Python**, **Django**, **Django REST Framework**, **Docker**, **Linux**, and cloud-based deployments.
-- Worked on API development, authentication systems, background jobs, and deployment pipelines.
-- Since Dec 2025, working as a **Freelance Backend Engineer**, delivering scalable backend solutions for real-world use cases.
+- **Full Stack Developer** with ~2 years of hands-on experience building and maintaining production-ready web and backend systems.
+- Started as a **Backend Intern** at **Webify.ai**, later promoted to **Junior Backend Developer** based on performance.
+- Worked as a **Freelance Backend & DevOps Engineer** (Dec 2025 – Mar 2026), delivering scalable backend solutions and automation workflows.
+- Since Mar 2026, working as a **Full Stack Developer** at **Torus IT Solution**, building end-to-end applications across frontend, backend, and cloud infrastructure.
+- Experienced in **Python**, **.NET**, **React**, **TypeScript**, **Next.js**, **Django**, **FastAPI**, **Docker**, **Linux**, and cloud-based deployments.
 `,
   avatar: "https://avatars.githubusercontent.com/u/171734598?v=4",
   ogImage: "https://avatars.githubusercontent.com/u/171734598?v=4",
   namePronunciationUrl: "/audio/shaikhaman.mp3",
-  affiliateBadge: {
-    name: "Shadcraft",
-    url: "https://shadcraft.com",
-    logo: "https://assets.chanhdai.com/images/companies/shadcraft.svg?v=2",
-  },
   timeZone: "Asia/Kolkata",
   keywords: [
     "aman shaikh",
     "shaikh aman",
     "shaikh mohammed aman",
+    "full stack developer",
     "backend engineer",
-    "devops",
     "devops engineer",
-    "devops freelancer",
+    "torus it solution",
+    "python",
+    ".net",
+    "react",
+    "typescript",
     "django",
     "drf",
     "docker",
     "indighub",
-    "indighub founder",
-    "freelancer backend",
   ],
   dateCreated: "2023-10-20", // YYYY-MM-DD
 } satisfies User

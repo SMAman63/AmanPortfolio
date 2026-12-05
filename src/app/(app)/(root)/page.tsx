@@ -16,6 +16,7 @@ import { SocialLinks } from "@/features/portfolio/components/social-links"
 // import { Sponsors } from "@/features/portfolio/components/sponsors"
 import { TechStack } from "@/features/portfolio/components/tech-stack"
 import { TestimonialsMarquee } from "@/features/portfolio/components/testimonials-marquee"
+import { AWARDS } from "@/features/portfolio/data/awards"
 import { USER } from "@/features/portfolio/data/user"
 import { cn } from "@/lib/utils"
 
@@ -64,8 +65,12 @@ export default function Page() {
         <Projects />
         <Separator />
 
-        <Awards />
-        <Separator />
+        {AWARDS.length > 0 && (
+          <>
+            <Awards />
+            <Separator />
+          </>
+        )}
 
         <Certifications />
         <Separator />

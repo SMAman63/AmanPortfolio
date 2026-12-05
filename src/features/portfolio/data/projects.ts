@@ -48,12 +48,11 @@ export const PROJECTS: Project[] = [
 `,
   },
   {
-    id: "cut-it",
-    title: "Cut It",
+    id: "stylix",
+    title: "Stylix",
     period: {
       start: "12.2025",
     },
-    link: "https://play.google.com",
     skills: [
       "React Native",
       "Node.js",
@@ -66,7 +65,7 @@ export const PROJECTS: Project[] = [
     description: `A mobile-first barber booking application connecting clients with barbershops and freelance barbers.
 - Developed cross-platform mobile apps for customers and barbers using React Native.
 - Designed multi-tenant dashboards tailored for system administrators, barbers, and shop owners to manage appointments, staff schedules, and revenue reports.
-- Scaled and deployed the Node.js/Express backend on AWS, and successfully published the application on the Google Play Store.
+- Scaled and deployed the Node.js/Express backend on AWS.
 `,
   },
 ]

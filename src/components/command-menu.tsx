@@ -20,7 +20,6 @@ import {
   SunMediumIcon,
   TextIcon,
   TextInitialIcon,
-  TriangleDashedIcon,
   TypeIcon,
 } from "lucide-react"
 import Image from "next/image"
@@ -39,6 +38,7 @@ import {
   CommandList,
 } from "@/components/ui/command"
 import type { PostPreview } from "@/features/blog/types/post"
+import { AWARDS } from "@/features/portfolio/data/awards"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 import { useDuckFollowerVisibility } from "@/hooks/use-duck-follower-visibility"
 import { useSound } from "@/hooks/use-sound"
@@ -46,8 +46,8 @@ import { trackEvent } from "@/lib/events"
 import { cn } from "@/lib/utils"
 import { copyText } from "@/utils/copy"
 
-import { ChanhDaiMark, getMarkSVG } from "./chanhdai-mark"
-import { getWordmarkSVG } from "./chanhdai-wordmark"
+import { AmanShaikhMark, getMarkSVG } from "./aman-shaikh-mark"
+import { getWordmarkSVG } from "./aman-shaikh-wordmark"
 import { ComponentIcon, Icons } from "./icons"
 import { Button } from "./ui/button"
 import { Kbd, KbdGroup } from "./ui/kbd"
@@ -67,7 +67,7 @@ const MENU_LINKS: CommandLinkItem[] = [
   {
     title: "Portfolio",
     href: "/",
-    icon: ChanhDaiMark,
+    icon: AmanShaikhMark,
   },
   {
     title: "Components",
@@ -107,11 +107,15 @@ const PORTFOLIO_LINKS: CommandLinkItem[] = [
     href: "/#projects",
     icon: BoxIcon,
   },
-  {
-    title: "Honors & Awards",
-    href: "/#awards",
-    icon: AwardIcon,
-  },
+  ...(AWARDS.length > 0
+    ? [
+        {
+          title: "Honors & Awards",
+          href: "/#awards",
+          icon: AwardIcon,
+        },
+      ]
+    : []),
   {
     title: "Certifications",
     href: "/#certs",
@@ -357,7 +361,7 @@ export function CommandMenu({ posts }: { posts: PostPreview[] }) {
                 )
               }}
             >
-              <ChanhDaiMark />
+              <AmanShaikhMark />
               Copy Mark as SVG
             </CommandItem>
 
@@ -371,20 +375,6 @@ export function CommandMenu({ posts }: { posts: PostPreview[] }) {
             >
               <TypeIcon />
               Copy Logotype as SVG
-            </CommandItem>
-
-            <CommandItem
-              onSelect={() => handleOpenLink("/blog/chanhdai-brand")}
-            >
-              <TriangleDashedIcon />
-              Brand Guidelines
-            </CommandItem>
-
-            <CommandItem asChild>
-              <a href="https://assets.chanhdai.com/chanhdai-brand.zip" download>
-                <DownloadIcon />
-                Download Brand Assets
-              </a>
             </CommandItem>
           </CommandGroup>
 
@@ -526,9 +516,6 @@ function buildCommandMetaMap() {
   commandMetaMap.set("Copy Logotype as SVG", {
     commandKind: "command",
   })
-  commandMetaMap.set("Download Brand Assets", {
-    commandKind: "command",
-  })
 
   SOCIAL_LINK_ITEMS.forEach((item) => {
     commandMetaMap.set(item.title, {
@@ -557,7 +544,7 @@ function CommandMenuFooter() {
       <div className="flex h-10" />
 
       <div className="absolute inset-x-0 bottom-0 flex h-10 items-center justify-between gap-2 rounded-b-2xl border-t bg-zinc-100/30 px-4 text-xs font-medium dark:bg-zinc-800/30">
-        <ChanhDaiMark className="size-6 text-muted-foreground" aria-hidden />
+        <AmanShaikhMark className="size-6 text-muted-foreground" aria-hidden />
 
         <div className="flex shrink-0 items-center gap-2">
           <span>{ENTER_ACTION_LABELS[selectedCommandKind]}</span>

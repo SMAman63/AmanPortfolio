@@ -1,8 +1,8 @@
 import { RssIcon } from "lucide-react"
-import Link from "next/link"
 
-import { SITE_INFO, SOURCE_CODE_GITHUB_URL } from "@/config/site"
+import { SITE_INFO, SOURCE_CODE_GITHUB_URL, UTM_PARAMS } from "@/config/site"
 import { cn } from "@/lib/utils"
+import { addQueryParams } from "@/utils/url"
 
 import { Icons } from "./icons"
 
@@ -18,13 +18,13 @@ export function SiteFooter() {
           Built by{" "}
           <a
             className="link"
-            href="https://x.com/iamncdai"
+            href="https://x.com/AmanShaikh33134"
             target="_blank"
             rel="noopener"
           >
-            ncdai
+            Aman Shaikh
           </a>
-          . The source code is available on{" "}
+          . Find my code on{" "}
           <a
             className="link"
             href={SOURCE_CODE_GITHUB_URL}
@@ -37,12 +37,6 @@ export function SiteFooter() {
         </p>
 
         <div className="screen-line-before flex justify-center gap-2 py-3 font-mono text-xs text-muted-foreground sm:hidden">
-          <Link className="font-medium" href="/sponsors">
-            Sponsors
-          </Link>
-
-          <span className="opacity-50">•</span>
-
           <a
             className="font-medium"
             href={`${SITE_INFO.url}/llms.txt`}
@@ -55,15 +49,6 @@ export function SiteFooter() {
 
         <div className="screen-line-before screen-line-after flex w-full before:z-1 after:z-1">
           <div className="mx-auto flex items-center justify-center gap-3 border-x border-edge bg-background px-4">
-            <Link
-              className="flex font-mono text-xs font-medium text-muted-foreground max-sm:hidden"
-              href="/sponsors"
-            >
-              Sponsors
-            </Link>
-
-            <Separator className="max-sm:hidden" />
-
             <a
               className="flex font-mono text-xs font-medium text-muted-foreground max-sm:hidden"
               href={`${SITE_INFO.url}/llms.txt`}
@@ -77,7 +62,7 @@ export function SiteFooter() {
 
             <a
               className="flex items-center text-muted-foreground transition-colors hover:text-foreground"
-              href="https://x.com/iamncdai?utm_source=chanhdai.com"
+              href={addQueryParams("https://x.com/AmanShaikh33134", UTM_PARAMS)}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -89,7 +74,7 @@ export function SiteFooter() {
 
             <a
               className="flex items-center text-muted-foreground transition-colors hover:text-foreground"
-              href="https://github.com/ncdai?utm_source=chanhdai.com"
+              href={addQueryParams("https://github.com/SMAman63", UTM_PARAMS)}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -101,7 +86,10 @@ export function SiteFooter() {
 
             <a
               className="flex items-center text-muted-foreground transition-colors hover:text-foreground"
-              href="https://www.linkedin.com/in/ncdai?utm_source=chanhdai.com"
+              href={addQueryParams(
+                "https://www.linkedin.com/in/aman-shaikh-162b41350/",
+                UTM_PARAMS
+              )}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -119,21 +107,6 @@ export function SiteFooter() {
             >
               <RssIcon className="size-4" />
               <span className="sr-only">RSS</span>
-            </a>
-
-            <Separator />
-
-            <a
-              className="flex text-muted-foreground transition-colors hover:text-foreground"
-              href={
-                process.env.NEXT_PUBLIC_DMCA_URL ||
-                "https://www.dmca.com/ProtectionPro.aspx"
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Icons.dmca className="h-4.5 w-auto" />
-              <span className="sr-only">DMCA.com Protection Status</span>
             </a>
           </div>
         </div>
