@@ -4,17 +4,25 @@ import { SITE_INFO } from "@/config/site"
 import { getAllPosts, getPostsByCategory } from "@/features/blog/data/posts"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const posts = getAllPosts().map((post) => ({
+  const allPosts = getAllPosts()
+  const posts = allPosts.map((post) => ({
     url: `${SITE_INFO.url}/blog/${post.slug}`,
     lastModified: new Date(post.metadata.updatedAt).toISOString(),
   }))
 
-  const components = getPostsByCategory("components").map((post) => ({
+  const componentPosts = getPostsByCategory("components")
+  const components = componentPosts.map((post) => ({
     url: `${SITE_INFO.url}/components/${post.slug}`,
     lastModified: new Date(post.metadata.updatedAt).toISOString(),
   }))
 
-  const routes = ["", "/blog", "/components"].map((route) => ({
+  const routePaths = [
+    "",
+    ...(allPosts.length > 0 ? ["/blog"] : []),
+    ...(componentPosts.length > 0 ? ["/components"] : []),
+  ]
+
+  const routes = routePaths.map((route) => ({
     url: `${SITE_INFO.url}${route}`,
     lastModified: new Date().toISOString(),
   }))

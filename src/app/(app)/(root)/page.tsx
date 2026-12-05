@@ -1,5 +1,6 @@
 import type { ProfilePage as PageSchema, WithContext } from "schema-dts"
 
+import { getAllPosts } from "@/features/blog/data/posts"
 import { About } from "@/features/portfolio/components/about"
 import { Awards } from "@/features/portfolio/components/awards"
 import { Blog } from "@/features/portfolio/components/blog"
@@ -21,6 +22,8 @@ import { USER } from "@/features/portfolio/data/user"
 import { cn } from "@/lib/utils"
 
 export default function Page() {
+  const hasBlogPosts = getAllPosts().length > 0
+
   return (
     <>
       <script
@@ -56,8 +59,12 @@ export default function Page() {
         {/* <Components /> */}
         {/* <Separator /> */}
 
-        <Blog />
-        <Separator />
+        {hasBlogPosts && (
+          <>
+            <Blog />
+            <Separator />
+          </>
+        )}
 
         <Experiences />
         <Separator />

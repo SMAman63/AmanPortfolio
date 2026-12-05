@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
 import { PostList } from "@/features/blog/components/post-list"
@@ -13,6 +14,10 @@ export const metadata: Metadata = {
 
 export default function Page() {
   const allPosts = getAllPosts()
+
+  if (allPosts.length === 0) {
+    notFound()
+  }
 
   return (
     <div className="min-h-svh">

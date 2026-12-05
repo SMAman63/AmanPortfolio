@@ -262,22 +262,34 @@ export function CommandMenu({ posts }: { posts: PostPreview[] }) {
     })
   }, [setIsDuckFollowerVisible])
 
-  const { componentLinks, blogLinks } = useMemo(
-    () => ({
-      componentLinks: posts
+  const { componentLinks, blogLinks, visibleMenuLinks, visibleOtherLinks } =
+    useMemo(() => {
+      const components = posts
         .filter((post) => post.category === "components")
         .sort((a, b) =>
           a.title.localeCompare(b.title, "en", {
             sensitivity: "base",
           })
         )
-        .map(postToCommandLinkItem),
-      blogLinks: posts
+        .map(postToCommandLinkItem)
+      const blogs = posts
         .filter((post) => post.category !== "components")
-        .map(postToCommandLinkItem),
-    }),
-    [posts]
-  )
+        .map(postToCommandLinkItem)
+
+      return {
+        componentLinks: components,
+        blogLinks: blogs,
+        visibleMenuLinks: MENU_LINKS.filter((item) => {
+          if (item.href === "/blog") return blogs.length > 0
+          if (item.href === "/components") return components.length > 0
+          return true
+        }),
+        visibleOtherLinks: OTHER_LINK_ITEMS.filter((item) => {
+          if (item.href === "/rss") return blogs.length > 0
+          return true
+        }),
+      }
+    }, [posts])
 
   return (
     <>
@@ -322,7 +334,7 @@ export function CommandMenu({ posts }: { posts: PostPreview[] }) {
 
           <CommandLinkGroup
             heading="Menu"
-            links={MENU_LINKS}
+            links={visibleMenuLinks}
             onLinkSelect={handleOpenLink}
           />
 
@@ -332,19 +344,23 @@ export function CommandMenu({ posts }: { posts: PostPreview[] }) {
             onLinkSelect={handleOpenLink}
           />
 
-          <CommandLinkGroup
-            heading="Components"
-            links={componentLinks}
-            fallbackIcon={Icons.react}
-            onLinkSelect={handleOpenLink}
-          />
+          {componentLinks.length > 0 && (
+            <CommandLinkGroup
+              heading="Components"
+              links={componentLinks}
+              fallbackIcon={Icons.react}
+              onLinkSelect={handleOpenLink}
+            />
+          )}
 
-          <CommandLinkGroup
-            heading="Blog"
-            links={blogLinks}
-            fallbackIcon={TextIcon}
-            onLinkSelect={handleOpenLink}
-          />
+          {blogLinks.length > 0 && (
+            <CommandLinkGroup
+              heading="Blog"
+              links={blogLinks}
+              fallbackIcon={TextIcon}
+              onLinkSelect={handleOpenLink}
+            />
+          )}
 
           <CommandLinkGroup
             heading="Social Links"
@@ -411,7 +427,7 @@ export function CommandMenu({ posts }: { posts: PostPreview[] }) {
 
           <CommandLinkGroup
             heading="Other"
-            links={OTHER_LINK_ITEMS}
+            links={visibleOtherLinks}
             onLinkSelect={handleOpenLink}
           />
         </CommandList>

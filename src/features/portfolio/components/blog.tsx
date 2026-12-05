@@ -11,6 +11,10 @@ import { Panel, PanelHeader, PanelTitle, PanelTitleSup } from "./panel"
 export function Blog() {
   const allPosts = getAllPosts()
 
+  if (allPosts.length === 0) {
+    return null
+  }
+
   return (
     <Panel id="blog">
       <PanelHeader>

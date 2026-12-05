@@ -1,12 +1,17 @@
 import { RssIcon } from "lucide-react"
 
 import { SITE_INFO, SOURCE_CODE_GITHUB_URL, UTM_PARAMS } from "@/config/site"
+import { getAllPosts } from "@/features/blog/data/posts"
 import { cn } from "@/lib/utils"
 import { addQueryParams } from "@/utils/url"
 
 import { Icons } from "./icons"
 
 export function SiteFooter() {
+  const hasBlogPosts = getAllPosts().some(
+    (post) => post.metadata.category !== "components"
+  )
+
   return (
     <footer className="max-w-screen overflow-x-hidden px-2">
       <div className="screen-line-before mx-auto border-x border-edge pt-4 md:max-w-3xl">
@@ -97,17 +102,21 @@ export function SiteFooter() {
               <span className="sr-only">LinkedIn</span>
             </a>
 
-            <Separator />
+            {hasBlogPosts && (
+              <>
+                <Separator />
 
-            <a
-              className="flex items-center text-muted-foreground transition-colors hover:text-foreground"
-              href={`${SITE_INFO.url}/rss`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <RssIcon className="size-4" />
-              <span className="sr-only">RSS</span>
-            </a>
+                <a
+                  className="flex items-center text-muted-foreground transition-colors hover:text-foreground"
+                  href={`${SITE_INFO.url}/rss`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <RssIcon className="size-4" />
+                  <span className="sr-only">RSS</span>
+                </a>
+              </>
+            )}
           </div>
         </div>
       </div>

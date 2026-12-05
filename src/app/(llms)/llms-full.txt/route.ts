@@ -78,21 +78,20 @@ async function getBlogContent() {
 }
 
 async function getContent() {
-  return `<SYSTEM>This document contains comprehensive information about ${USER.displayName}'s professional profile, portfolio, and blog content. It includes personal details, work experience, projects, certifications, and all published blog posts. This data is formatted for consumption by Large Language Models (LLMs) to provide accurate and up-to-date information about ${USER.displayName}'s background, skills, and expertise as a ${USER.jobTitle}.</SYSTEM>
+  const blogSection =
+    allPosts.length > 0 ? `\n## Blog\n\n${await getBlogContent()}` : ""
+
+  return `<SYSTEM>This document contains comprehensive information about ${USER.displayName}'s professional profile and portfolio. It includes personal details, work experience, projects, certifications, and published blog posts when available. This data is formatted for consumption by Large Language Models (LLMs) to provide accurate and up-to-date information about ${USER.displayName}'s background, skills, and expertise as a ${USER.jobTitle}.</SYSTEM>
 
 # ${SITE_INFO.name}
 
-> Full Stack Developer, Backend & DevOps Engineer portfolio and blog.
+> Full Stack Developer, Backend & DevOps Engineer portfolio.
 
 ${aboutText}
 ${experienceText}
 ${projectsText}
 ${awardsText}
-${certificationsText}
-
-## Blog
-
-${await getBlogContent()}`
+${certificationsText}${blogSection}`
 }
 
 export const dynamic = "force-static"

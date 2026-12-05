@@ -24,6 +24,12 @@ const MobileNav = dynamic(() =>
 
 export function SiteHeader() {
   const posts = getAllPosts()
+  const hasBlogPosts = posts.some(
+    (post) => post.metadata.category !== "components"
+  )
+  const navItems = hasBlogPosts
+    ? MAIN_NAV
+    : MAIN_NAV.filter((item) => item.href !== "/blog")
 
   // Minimize data serialized to client component - only send necessary fields
   const postPreviews: PostPreview[] = posts.map((post) => ({
@@ -58,13 +64,13 @@ export function SiteHeader() {
 
         <div className="flex-1" />
 
-        <DesktopNav items={MAIN_NAV} />
+        <DesktopNav items={navItems} />
 
         <div className="flex items-center *:first:mr-2">
           <CommandMenu posts={postPreviews} />
           <span className="mx-2 flex h-4 w-px bg-border" />
           <ThemeToggle />
-          <MobileNav items={MAIN_NAV} />
+          <MobileNav items={navItems} />
         </div>
       </div>
     </header>

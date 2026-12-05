@@ -163,8 +163,8 @@ export const TECH_STACK: TechStack[] = [
     href: "https://aws.amazon.com/",
     categories: ["Cloud", "DevOps"],
     theme: true,
-    iconLightUrl: "https://cdn.simpleicons.org/amazonwebservices/232F3E",
-    iconDarkUrl: "https://cdn.simpleicons.org/amazonwebservices/FF9900",
+    iconLightUrl: "/tech-stack-icons/aws-light.svg",
+    iconDarkUrl: "/tech-stack-icons/aws-dark.svg",
   },
   {
     key: "nginx",

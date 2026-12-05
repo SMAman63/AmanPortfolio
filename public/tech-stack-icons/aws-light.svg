@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <text
+    x="24"
+    y="23"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="18"
+    font-weight="800"
+    letter-spacing="-0.5"
+    fill="#252F3E"
+  >
+    aws
+  </text>
+  <path
+    d="M8.5 29.5C15.5 34.8 29.5 35.2 38.5 29.5"
+    stroke="#FF9900"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M35.5 27.6L40.5 28.4L38.3 33"
+    stroke="#FF9900"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
