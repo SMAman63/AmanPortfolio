@@ -69,11 +69,11 @@ This file contains details about work history and education.
 
 ## 3. Projects (`src/features/portfolio/data/projects.ts`)
 
-Contains portfolio projects with descriptions, links, tech stack skills, and logos.
+Contains portfolio projects with showcase routes (`/projects` and `/projects/[slug]`), descriptions, architecture notes, screenshots, links, and tech stack skills:
 
+- **Stylix** (Multi-role barber & salon slot booking app: Customer, Barber, Owner & Super Admin workspaces, React Native / Expo / Node.js / Express / DynamoDB / AWS S3 / PhonePe, with 10 app screenshots)
+- **Befach** (End-to-end B2B global import platform, Next.js / Django / DRF / PostgreSQL, deployed on Hostinger, with 5 live page screenshots)
 - **Dar Al Kuwait** (Premium Perfume Brand E-commerce & Admin Dashboard, Next.js / Node / Express / MongoDB, deployed on AWS)
-- **Befach** (B2B E-commerce platform, Django / Next.js, deployed on Hostinger)
-- **Stylix** (Mobile Barber Booking App & Multi-tenant Dashboards, React Native / Node / Express / MongoDB, backend on AWS)
 
 ---
 

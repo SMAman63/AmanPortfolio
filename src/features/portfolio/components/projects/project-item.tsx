@@ -1,7 +1,15 @@
-import { BoxIcon, InfinityIcon, LinkIcon } from "lucide-react"
+import {
+  ArrowRightIcon,
+  BoxIcon,
+  ImagesIcon,
+  InfinityIcon,
+  LinkIcon,
+} from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 
 import { Markdown } from "@/components/markdown"
+import { Button } from "@/components/ui/button"
 import {
   CollapsibleChevronsIcon,
   CollapsibleContent,
@@ -30,6 +38,7 @@ export function ProjectItem({
   const { start, end } = project.period
   const isOngoing = !end
   const isSinglePeriod = end === start
+  const screenshotCount = project.screenshots?.length ?? 0
 
   return (
     <CollapsibleWithContext defaultOpen={project.isExpanded} asChild>
@@ -58,9 +67,18 @@ export function ProjectItem({
           <div className="flex-1 border-l border-dashed border-edge">
             <CollapsibleTrigger className="flex w-full items-center gap-2 p-4 pr-2 text-left">
               <div className="flex-1">
-                <h3 className="mb-1 leading-snug font-medium text-balance">
-                  {project.title}
-                </h3>
+                <div className="mb-1 flex flex-wrap items-center gap-2">
+                  <h3 className="leading-snug font-medium text-balance">
+                    {project.title}
+                  </h3>
+
+                  {screenshotCount > 0 && (
+                    <span className="inline-flex items-center gap-1 rounded-md border border-edge bg-muted/60 px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                      <ImagesIcon className="size-3" />
+                      {screenshotCount} screens
+                    </span>
+                  )}
+                </div>
 
                 <dl className="text-sm text-muted-foreground">
                   <dt className="sr-only">Period</dt>
@@ -86,6 +104,22 @@ export function ProjectItem({
                 </dl>
               </div>
 
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Link
+                    className="relative flex size-6 shrink-0 items-center justify-center text-muted-foreground after:absolute after:-inset-2 hover:text-foreground"
+                    href={`/projects/${project.id}`}
+                  >
+                    <ArrowRightIcon className="pointer-events-none size-4" />
+                    <span className="sr-only">Open Project Showcase</span>
+                  </Link>
+                </TooltipTrigger>
+
+                <TooltipContent>
+                  <p>View Project Showcase</p>
+                </TooltipContent>
+              </Tooltip>
+
               {project.link && (
                 <Tooltip>
                   <TooltipTrigger asChild>
@@ -101,7 +135,7 @@ export function ProjectItem({
                   </TooltipTrigger>
 
                   <TooltipContent>
-                    <p>Open Project Link</p>
+                    <p>Open Live Site</p>
                   </TooltipContent>
                 </Tooltip>
               )}
@@ -134,6 +168,15 @@ export function ProjectItem({
                   ))}
                 </ul>
               )}
+
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <Button size="sm" variant="secondary" asChild>
+                  <Link href={`/projects/${project.id}`}>
+                    View Showcase & Details
+                    <ArrowRightIcon />
+                  </Link>
+                </Button>
+              </div>
             </div>
           </div>
         </CollapsibleContent>

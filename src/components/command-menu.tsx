@@ -39,6 +39,7 @@ import {
 } from "@/components/ui/command"
 import type { PostPreview } from "@/features/blog/types/post"
 import { AWARDS } from "@/features/portfolio/data/awards"
+import { PROJECTS } from "@/features/portfolio/data/projects"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 import { useDuckFollowerVisibility } from "@/hooks/use-duck-follower-visibility"
 import { useSound } from "@/hooks/use-sound"
@@ -70,6 +71,11 @@ const MENU_LINKS: CommandLinkItem[] = [
     icon: AmanShaikhMark,
   },
   {
+    title: "Projects",
+    href: "/projects",
+    icon: BoxIcon,
+  },
+  {
     title: "Components",
     href: "/components",
     icon: Icons.react,
@@ -80,6 +86,12 @@ const MENU_LINKS: CommandLinkItem[] = [
     icon: RssIcon,
   },
 ]
+
+const PROJECT_SHOWCASE_LINKS: CommandLinkItem[] = PROJECTS.map((project) => ({
+  title: project.title,
+  href: `/projects/${project.id}`,
+  icon: BoxIcon,
+}))
 
 const PORTFOLIO_LINKS: CommandLinkItem[] = [
   {
@@ -341,6 +353,12 @@ export function CommandMenu({ posts }: { posts: PostPreview[] }) {
           <CommandLinkGroup
             heading="Portfolio"
             links={PORTFOLIO_LINKS}
+            onLinkSelect={handleOpenLink}
+          />
+
+          <CommandLinkGroup
+            heading="Project Showcases"
+            links={PROJECT_SHOWCASE_LINKS}
             onLinkSelect={handleOpenLink}
           />
 
