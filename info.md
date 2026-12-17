@@ -73,7 +73,8 @@ Contains portfolio projects with showcase routes (`/projects` and `/projects/[sl
 
 - **Stylix** (Multi-role barber & salon slot booking app: Customer, Barber, Owner & Super Admin workspaces, React Native / Expo / Node.js / Express / DynamoDB / AWS S3 / PhonePe, with 10 app screenshots)
 - **Befach** (End-to-end B2B global import platform, Next.js / Django / DRF / PostgreSQL, deployed on Hostinger, with 5 live page screenshots)
-- **Dar Al Kuwait** (Premium Perfume Brand E-commerce & Admin Dashboard, Next.js / Node / Express / MongoDB, deployed on AWS)
+- **Dar Al Kuwait** (Luxury Perfume & Attar E-commerce Storefront & Admin Panel, Next.js / Node / Express / Prisma / PostgreSQL / AWS, with 4 storefront screenshots)
+- **Invoice & Inventory Management** (Barcode-scannable product inventory, drag-and-drop VAT invoice builder, delivery notes & PDF/DOCX export, Next.js / Redux / TanStack Table / Django / DRF, with 4 app screenshots)
 
 ---
 

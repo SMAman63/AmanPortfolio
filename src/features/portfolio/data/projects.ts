@@ -229,56 +229,178 @@ The platform combines a high-speed Next.js B2B catalog and storefront with Djang
     id: "daralkuwait",
     title: "Dar Al Kuwait",
     subtitle:
-      "Premium perfume e-commerce storefront and full-featured inventory & order management dashboard deployed on AWS.",
+      "Luxury perfume & attar e-commerce storefront, CMS, and multi-module admin panel built with Next.js, Express, Prisma, and PostgreSQL.",
     role: "Full Stack Engineer",
     period: {
       start: "10.2025",
     },
-    link: "https://www.daralkuwait.shop/",
     skills: [
       "Next.js",
       "Node.js",
       "Express",
-      "MongoDB",
+      "Prisma",
+      "PostgreSQL",
       "AWS",
       "Tailwind CSS",
-      "Redux",
+      "Zustand",
+      "NextAuth",
+      "Cloudinary",
+      "Razorpay",
       "E-commerce",
     ],
-    description: `Premium e-commerce platform for Dar Al Kuwait, an elite perfume brand.
-- Developed a high-performance shopping interface using Next.js for server-side rendering and SEO optimization.
-- Built a robust administration dashboard for managing inventory, tracking orders, catalog updates, and sales statistics.
-- Implemented backend services using Node.js, Express, and MongoDB, fully deployed on AWS.
+    description: `Premium e-commerce platform for Dar Al Kuwait, a Kuwait-based perfume and attar brand.
+- Developed a high-performance storefront using Next.js, Framer Motion, Swiper, and Tailwind CSS with animated hero panels, multi-language switching, and SEO-friendly product/category slugs.
+- Built a dedicated Next.js Admin Panel and RBAC-protected REST API for managing products, variants, category attributes, homepage CMS, orders, and inventory.
+- Engineered backend services using Node.js, Express, Prisma, PostgreSQL, Cloudinary media storage, and Razorpay checkout.
 `,
-    summary: `Dar Al Kuwait is a luxury fragrance e-commerce platform built to deliver a fast, SEO-friendly shopping experience paired with an internal operations dashboard for managing stock, orders, and revenue analytics.
+    summary: `Dar Al Kuwait is a full-featured luxury fragrance and attar e-commerce platform built to deliver an editorial shopping experience paired with an internal operations and CMS admin suite.
 
-Built with Next.js and Redux on the frontend and a Node.js, Express, and MongoDB backend hosted on AWS, the platform handles catalog browsing, cart/checkout state, and real-time administrative inventory updates.`,
+The platform pairs a Next.js storefront (with animated hero transitions, category attribute filtering, variant selection, cart drawer, and checkout) with an Express + Prisma + PostgreSQL API and a dedicated Next.js Admin Panel.`,
     highlights: [
-      "Server-side rendered Next.js storefront tuned for fast page transitions, product discovery, and search engine indexing.",
-      "Centralized Redux state management for shopping cart, variant selection, and checkout flows.",
-      "Dedicated admin dashboard for catalog management, stock control, order status tracking, and sales analytics.",
-      "RESTful Node.js & Express backend backed by MongoDB and deployed on AWS.",
+      "Custom animated storefront featuring split-panel hero transitions, trending category showcases, and multi-language support.",
+      "Advanced shop filtering by category, price range, fragrance family, bottle size, best sellers, and new arrivals.",
+      "SEO-friendly product and category slugs with variant-level pricing, fragrance notes, reviews, and quick add-to-cart.",
+      "RBAC-secured Node.js + Express + Prisma + PostgreSQL backend integrated with Cloudinary media uploads and Razorpay payments.",
     ],
     architecture: [
       {
-        title: "Next.js & Tailwind Storefront",
+        title: "Next.js & Framer Motion Storefront",
         detail:
-          "SSR/SEO-optimized product and collection pages styled with Tailwind CSS and backed by Redux for responsive cart and checkout state.",
+          "Responsive storefront with animated brand loader, interactive hero, Swiper product carousels, and Zustand/Context state management.",
       },
       {
-        title: "Admin Operations Dashboard",
+        title: "Dedicated Next.js Admin Panel",
         detail:
-          "Internal management portal enabling real-time SKU/inventory updates, order fulfillment tracking, and sales statistics.",
+          "Separate NextAuth-protected operations dashboard for managing fragrance catalogs, category attributes, homepage CMS sections, and orders.",
       },
       {
-        title: "Node.js, Express & MongoDB",
+        title: "Express, Prisma & PostgreSQL API",
         detail:
-          "Flexible document schemas for fragrance lines, bottle sizes, order histories, and customer records with REST API endpoints.",
+          "Modular REST API using Prisma ORM over PostgreSQL with role-based access control, cart sessions, and order stock validation.",
       },
       {
-        title: "AWS Cloud Deployment",
+        title: "Cloudinary, Razorpay & AWS",
         detail:
-          "Production services and media hosted on AWS for reliable uptime and scalable traffic handling.",
+          "Integrated Cloudinary for optimized product imagery, Razorpay for online payments, and AWS/NGINX deployment scripts.",
+      },
+    ],
+    screenshots: [
+      {
+        src: "/projects/daralkuwait/home.webp",
+        title: "Editorial Perfume Storefront Homepage",
+        category: "Storefront",
+        caption:
+          "Split-panel hero showcasing the Dar Al Kuwait brand, gold accent bottle artwork, animated Shop Now CTA, and Trending Category section.",
+      },
+      {
+        src: "/projects/daralkuwait/shop.webp",
+        title: "Shop Catalog & Multi-Facet Filtering",
+        category: "Catalog",
+        caption:
+          "Product listing grid with sort controls, quick-filter tabs (Best Sellers, New Arrivals, Gift Sets), filter drawer, and discounted INR pricing.",
+      },
+      {
+        src: "/projects/daralkuwait/categories.webp",
+        title: "Fragrance Categories Directory",
+        category: "Discovery",
+        caption:
+          "Curated category showcase presenting dedicated fragrance collections with custom imagery and hover navigation.",
+      },
+      {
+        src: "/projects/daralkuwait/product-detail.webp",
+        title: "Product Detail, Variants & Fragrance Notes",
+        category: "Product Page",
+        caption:
+          "Product showcase with thumbnail gallery, quantity selector, Buy Now & Cart actions, and tabbed Description, Fragrance Notes, and Reviews.",
+      },
+    ],
+  },
+  {
+    id: "invoice-inventory-management",
+    title: "Invoice & Inventory Management",
+    subtitle:
+      "Barcode-scannable product inventory, drag-and-drop VAT invoice builder, delivery notes, and automated PDF/DOCX document generation.",
+    role: "Full Stack Developer",
+    period: {
+      start: "03.2025",
+      end: "03.2025",
+    },
+    skills: [
+      "Next.js",
+      "React",
+      "Redux Toolkit",
+      "TanStack Table",
+      "Django",
+      "Django REST Framework",
+      "WeasyPrint",
+      "Barcode Scanning",
+      "Tailwind CSS",
+      "Inventory Management",
+    ],
+    description: `An enterprise invoice, delivery note, and barcode-scannable inventory management platform built with Next.js and Django.
+- Built a Product & Inventory Management module using TanStack Table with 900+ SKUs, CSV/Excel bulk import, barcode/product-code indexing, inline editing, and bulk deletion.
+- Engineered a drag-and-drop Invoice & Delivery Note builder (@dnd-kit + React Hook Form + Zod) supporting instant barcode scanning, keyboard-navigable product-code/description autocomplete, and automatic VAT Code A (0%) / B (20%) calculations.
+- Implemented a Django REST Framework backend with JWT HTTP-only cookie authentication, WeasyPrint PDF rendering, and python-docx spreadsheet/document exports.
+`,
+    summary: `Invoice & Inventory Management is a full-stack B2B wholesale billing and stock-catalog system designed for fast counter and warehouse workflows where staff scan product barcodes or type product codes to assemble VAT-compliant invoices and delivery notes in seconds.
+
+The Next.js 15 frontend pairs Redux Toolkit state persistence with TanStack Table and @dnd-kit drag-and-drop line items, communicating with a Django REST Framework backend secured by JWT cookies and equipped with WeasyPrint PDF and DOCX generators.`,
+    highlights: [
+      "Scannable product workflow: scanning a barcode or typing a product code/description triggers debounced live lookup and auto-fills item details, unit, and VAT code.",
+      "Inventory Management powered by TanStack Table with pagination, search, CSV/Excel bulk upload, modal editing, and multi-row deletion.",
+      "Drag-and-drop invoice & delivery note line-item table (@dnd-kit) with automatic VAT Code A (0%) / Code B (20%) totals, grand total calculation, brand logo, and signature upload.",
+      "One-click backend generation of print-ready PDFs (WeasyPrint) and editable DOCX documents for both VAT Invoices and Delivery Notes.",
+    ],
+    architecture: [
+      {
+        title: "Scannable Invoice & Delivery Builder",
+        detail:
+          "Built with React Hook Form, Zod validation, Redux Toolkit persistence, and @dnd-kit sortable line items featuring auto-focused barcode input for scanner hardware.",
+      },
+      {
+        title: "TanStack Inventory Management",
+        detail:
+          "Server-paginated product catalog supporting barcode & product-code search, CSV/XLSX bulk import, VAT code assignment, and batch delete actions.",
+      },
+      {
+        title: "Django REST & JWT Cookie Auth",
+        detail:
+          "Django + DRF API protected by SimpleJWT HTTP-only cookies, Next.js edge middleware verification, token blacklisting, and optional reCAPTCHA.",
+      },
+      {
+        title: "Automated PDF & DOCX Export",
+        detail:
+          "Backend document pipeline using WeasyPrint HTML-to-PDF and python-docx with uploaded company branding and digital signatures.",
+      },
+    ],
+    screenshots: [
+      {
+        src: "/projects/invoice-management/products.webp",
+        title: "Product & Scannable Inventory Management",
+        category: "Inventory",
+        caption:
+          "TanStack Table catalog displaying product codes, barcodes, descriptions, units, and VAT codes alongside CSV/Excel import, search, and quick-add controls.",
+      },
+      {
+        src: "/projects/invoice-management/create-invoice.webp",
+        title: "VAT Invoice Builder & Client Details",
+        category: "Invoicing",
+        caption:
+          "Invoice workspace with brand logo upload, company address, customer billing details, Invoice/PO/VAT numbers, and saved draft indicators.",
+      },
+      {
+        src: "/projects/invoice-management/delivery-notes.webp",
+        title: "Delivery Notes Management",
+        category: "Logistics",
+        caption:
+          "Dedicated Delivery Notes workflow sharing scannable product lookup with delivery-specific numbering, unit fields, and one-click invoice conversion.",
+      },
+      {
+        src: "/projects/invoice-management/admin-home.webp",
+        title: "Enterprise Admin Portal",
+        category: "Dashboard",
+        caption:
+          "Authenticated admin portal for AK Enterprise providing sidebar navigation across Delivery Notes, Invoices, and Product Management.",
       },
     ],
   },
